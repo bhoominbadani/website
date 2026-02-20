@@ -129,9 +129,7 @@ const AdminPanel = () => {
             <span className="font-display text-lg text-white">Admin Panel</span>
           </div>
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 border-2 border-[#C41E3A] flex items-center justify-center">
-              <span className="font-heading text-sm font-bold text-[#C41E3A]">Q</span>
-            </div>
+            <span className="font-display text-sm font-bold" style={{ color: '#C8102E' }}>Q</span>
           </div>
         </div>
       </div>
