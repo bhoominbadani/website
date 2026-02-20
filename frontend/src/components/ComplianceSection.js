@@ -1,51 +1,53 @@
 import React from 'react';
-import { FadeInUp, SlideInLeft, SectionLabel, StaggerContainer, StaggerItem } from './AnimationWrappers';
+import { FadeInUp, SlideInLeft, SectionLabel, AccentLine, StaggerContainer, StaggerItem } from './AnimationWrappers';
 import { CheckCircle } from 'lucide-react';
 
 const CERTS = [
-  { code: 'ISO 9001:2015', title: 'Quality Management', desc: 'International standard for quality management systems' },
-  { code: 'ISO 14001:2015', title: 'Environmental Management', desc: 'Framework for environmental management systems' },
-  { code: 'ISO 45001:2018', title: 'Occupational Health & Safety', desc: 'Global standard for workplace safety' },
+  { code: 'ISO 9001', title: 'Quality Management', desc: 'International standard for quality management systems' },
+  { code: 'ISO 14001', title: 'Environmental Management', desc: 'Framework for environmental management systems' },
+  { code: 'ISO 45001', title: 'Occupational Health & Safety', desc: 'Global standard for workplace safety' },
   { code: 'SA 8000', title: 'Social Accountability', desc: 'Social certification standard for decent workplaces' },
-  { code: 'SEDEX SMETA', title: 'Ethical Trade Audit', desc: 'Most widely used ethical trade audit methodology' },
-  { code: 'GOTS', title: 'Global Organic Textile Standard', desc: 'Leading processing standard for organic textiles' },
+  { code: 'SMETA', title: 'Ethical Trade Audit', desc: 'Most widely used ethical trade audit methodology' },
+  { code: 'GOTS', title: 'Global Organic Textile', desc: 'Leading processing standard for organic textiles' },
   { code: 'GRS', title: 'Global Recycled Standard', desc: 'Verification of recycled content in products' },
 ];
 
 const ComplianceSection = () => {
   return (
-    <section id="compliance" data-testid="compliance-section" className="section-light relative py-24 md:py-32 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-4 md:px-8">
+    <section id="compliance" data-testid="compliance-section" className="relative overflow-hidden" style={{ background: '#F5F0EB', padding: '70px 0' }}>
+      <div className="container-main">
         <SlideInLeft>
-          <SectionLabel number="03" title="Compliance" light />
+          <SectionLabel number="02" title="Compliance" />
         </SlideInLeft>
-
         <FadeInUp>
-          <h2 className="font-heading text-4xl md:text-6xl font-semibold text-[#18181b] leading-tight mb-4">
-            Certified. Audited. <span className="text-[#C41E3A] italic">Verified.</span>
+          <AccentLine />
+          <h2 className="font-display mb-3" style={{ fontSize: '2.4rem', fontWeight: 700, letterSpacing: '-0.02em', color: '#1C1C1E' }}>
+            Certified. Audited. <span style={{ color: '#C8102E' }}>Verified.</span>
           </h2>
-          <p className="text-[#18181b]/50 text-base max-w-xl mb-16">
+          <p className="font-body mb-12" style={{ fontSize: '1.05rem', color: '#6B6B6F' }}>
             Every claim backed by international standards. Every process open to scrutiny.
           </p>
         </FadeInUp>
 
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" style={{ gap: '14px' }}>
           {CERTS.map((cert, i) => (
             <StaggerItem key={i}>
               <div
                 data-testid={`cert-${i}`}
-                className="bg-white p-6 border border-[#18181b]/5 hover:border-[#C41E3A]/30 transition-all duration-300 hover:-translate-y-1 group"
+                className="card-light"
+                style={{ padding: '1.8rem 2rem' }}
               >
-                <CheckCircle size={20} strokeWidth={1.5} className="text-[#C41E3A] mb-4" />
-                <span className="font-mono text-[10px] tracking-[0.15em] uppercase text-[#C41E3A] block mb-2">{cert.code}</span>
-                <h3 className="font-heading text-lg font-semibold text-[#18181b] mb-2">{cert.title}</h3>
-                <p className="text-[#18181b]/40 text-xs leading-relaxed">{cert.desc}</p>
+                <div className="cert-badge mb-4">
+                  <span>{cert.code}</span>
+                </div>
+                <h3 className="font-display mb-2" style={{ fontSize: '0.95rem', fontWeight: 600, color: '#1C1C1E' }}>{cert.title}</h3>
+                <p className="font-body" style={{ fontSize: '0.78rem', color: '#6B6B6F', lineHeight: 1.6 }}>{cert.desc}</p>
               </div>
             </StaggerItem>
           ))}
         </StaggerContainer>
       </div>
-      <div className="section-number">03</div>
+      <div className="section-number">02</div>
     </section>
   );
 };
