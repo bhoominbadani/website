@@ -116,10 +116,10 @@ const AdminPanel = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white" data-testid="admin-panel">
+    <div className="min-h-screen text-white" style={{ background: '#1C1C1E' }} data-testid="admin-panel">
       {/* Header */}
-      <div className="border-b border-white/10">
-        <div className="max-w-[1400px] mx-auto px-4 md:px-8 flex items-center justify-between h-16">
+      <div style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="container-main flex items-center justify-between h-16">
           <div className="flex items-center gap-4">
             <Link to="/" className="flex items-center gap-2 text-white/50 hover:text-white transition-colors" data-testid="admin-back">
               <ArrowLeft size={16} />
