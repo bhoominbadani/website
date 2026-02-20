@@ -121,12 +121,12 @@ const AdminPanel = () => {
       <div style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
         <div className="container-main flex items-center justify-between h-16">
           <div className="flex items-center gap-4">
-            <Link to="/" className="flex items-center gap-2 text-white/50 hover:text-white transition-colors" data-testid="admin-back">
+            <Link to="/" className="flex items-center gap-2 transition-colors" style={{ color: 'rgba(255,255,255,0.5)' }} data-testid="admin-back">
               <ArrowLeft size={16} />
               <span className="font-mono text-xs">Back to Site</span>
             </Link>
-            <span className="text-white/20">|</span>
-            <span className="font-heading text-lg">Admin Panel</span>
+            <span style={{ color: 'rgba(255,255,255,0.2)' }}>|</span>
+            <span className="font-display text-lg text-white">Admin Panel</span>
           </div>
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 border-2 border-[#C41E3A] flex items-center justify-center">
