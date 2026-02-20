@@ -134,7 +134,7 @@ const AdminPanel = () => {
         </div>
       </div>
 
-      <div className="max-w-[1400px] mx-auto px-4 md:px-8 py-8">
+      <div className="container-main py-8">
         {/* Tabs */}
         <div className="flex gap-1 mb-8">
           {['products', 'contacts'].map(tab => (
