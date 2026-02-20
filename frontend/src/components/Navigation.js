@@ -48,19 +48,21 @@ const Navigation = () => {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? 'bg-[#09090b]/90 backdrop-blur-xl border-b border-white/5'
-            : 'bg-transparent'
-        }`}
+        style={{
+          background: 'rgba(28, 28, 30, 0.92)',
+          backdropFilter: 'blur(16px)',
+          WebkitBackdropFilter: 'blur(16px)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+          height: '60px',
+        }}
+        className="fixed top-0 left-0 right-0 z-50"
       >
-        <div className="max-w-[1400px] mx-auto px-4 md:px-8 flex items-center justify-between h-16 md:h-20">
+        <div className="container-main flex items-center justify-between h-full">
           {/* Logo */}
-          <button onClick={() => scrollTo('hero')} className="flex items-center gap-3" data-testid="nav-logo">
-            <div className="w-8 h-8 border-2 border-[#C41E3A] flex items-center justify-center">
-              <span className="font-heading text-lg font-bold text-[#C41E3A]">Q</span>
-            </div>
-            <span className="font-heading text-lg tracking-wide text-white hidden sm:block">QUALIANCE</span>
+          <button onClick={() => scrollTo('hero')} className="flex items-center gap-2" data-testid="nav-logo">
+            <span className="font-display text-[0.78rem] font-bold tracking-[0.3em] uppercase text-white">
+              QUALIANCE
+            </span>
           </button>
 
           {/* Desktop Nav */}
@@ -70,11 +72,11 @@ const Navigation = () => {
                 key={item.id}
                 onClick={() => scrollTo(item.id)}
                 data-testid={`nav-${item.id}`}
-                className={`px-3 py-2 text-xs font-mono uppercase tracking-[0.15em] transition-colors duration-300 ${
-                  activeSection === item.id
-                    ? 'text-[#C41E3A]'
-                    : 'text-white/50 hover:text-white'
-                }`}
+                className="px-3 py-2 font-mono text-[0.62rem] font-medium tracking-[0.12em] uppercase transition-colors duration-300"
+                style={{
+                  color: activeSection === item.id ? '#FFFFFF' : 'rgba(255, 255, 255, 0.55)',
+                  borderBottom: activeSection === item.id ? '2px solid #C8102E' : '2px solid transparent',
+                }}
               >
                 {item.label}
               </button>
@@ -86,16 +88,17 @@ const Navigation = () => {
             <button
               onClick={() => scrollTo('contact')}
               data-testid="nav-cta"
-              className="hidden md:flex items-center gap-2 px-5 py-2.5 bg-[#C41E3A] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#a01830] transition-colors"
+              className="hidden md:flex items-center gap-2 px-5 py-2 text-white text-[0.62rem] font-mono font-medium uppercase tracking-[0.12em] rounded transition-colors"
+              style={{ background: '#C8102E' }}
             >
-              Get in Touch <ChevronRight size={14} />
+              Get in Touch <ChevronRight size={12} />
             </button>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="lg:hidden text-white"
               data-testid="mobile-menu-toggle"
             >
-              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
@@ -108,7 +111,8 @@ const Navigation = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 bg-[#09090b]/98 backdrop-blur-2xl pt-20"
+            className="fixed inset-0 z-40 pt-[60px]"
+            style={{ background: 'rgba(28, 28, 30, 0.98)', backdropFilter: 'blur(24px)' }}
             data-testid="mobile-menu"
           >
             <div className="flex flex-col items-center gap-1 py-8">
@@ -120,9 +124,8 @@ const Navigation = () => {
                   transition={{ delay: i * 0.05 }}
                   onClick={() => scrollTo(item.id)}
                   data-testid={`mobile-nav-${item.id}`}
-                  className={`w-full text-center py-4 text-lg font-heading tracking-wide ${
-                    activeSection === item.id ? 'text-[#C41E3A]' : 'text-white/70'
-                  }`}
+                  className="w-full text-center py-4 font-display text-lg tracking-wide"
+                  style={{ color: activeSection === item.id ? '#C8102E' : 'rgba(255, 255, 255, 0.7)' }}
                 >
                   {item.label}
                 </motion.button>
