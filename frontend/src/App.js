@@ -1,53 +1,55 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import './App.css';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// Sections
+import Navigation from './components/Navigation';
+import HeroSection from './components/HeroSection';
+import AboutSection from './components/AboutSection';
+import CapabilitiesSection from './components/CapabilitiesSection';
+import ComplianceSection from './components/ComplianceSection';
+import FabricScaleSection from './components/FabricScaleSection';
+import HeroProductsSection from './components/HeroProductsSection';
+import GovernmentSection from './components/GovernmentSection';
+import BrandPortfolioSection from './components/BrandPortfolioSection';
+import ManufacturingSection from './components/ManufacturingSection';
+import SustainabilitySection from './components/SustainabilitySection';
+import NextChapterSection from './components/NextChapterSection';
+import PeopleSection from './components/PeopleSection';
+import ContactSection from './components/ContactSection';
+import Footer from './components/Footer';
+import AdminPanel from './components/AdminPanel';
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+const HomePage = () => (
+  <>
+    <Navigation />
+    <main>
+      <HeroSection />
+      <AboutSection />
+      <CapabilitiesSection />
+      <ComplianceSection />
+      <FabricScaleSection />
+      <HeroProductsSection />
+      <GovernmentSection />
+      <BrandPortfolioSection />
+      <ManufacturingSection />
+      <SustainabilitySection />
+      <NextChapterSection />
+      <PeopleSection />
+      <ContactSection />
+    </main>
+    <Footer />
+  </>
+);
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/admin" element={<AdminPanel />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
