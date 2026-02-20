@@ -25,22 +25,22 @@ Build a better version of the Qualiance International website from a provided PD
 7. Admin panel for product CRUD management with image upload
 
 ## What's Been Implemented (Jan 20, 2026)
-- [x] Full 14-section single-page website with sticky navigation
-- [x] Hero section with animated counters and metrics
-- [x] About section with parallax image
-- [x] Capabilities section (6 processes) with hover animations
-- [x] Compliance/Certifications grid (7 certifications)
-- [x] Interactive Fabric Scale (Knit + Woven, L1-L7) with dynamic detail panel
-- [x] Hero Products carousel with specs grid, tags, complexity meter, category filters
-- [x] Government Portfolio with Swiss cross background motif
-- [x] Brand Portfolio section
-- [x] Manufacturing & Quality section
-- [x] Sustainability / Green Manufacturing section
-- [x] Next Chapter (expansion) section
-- [x] People First section
-- [x] Contact section with 3 functional forms saving to MongoDB
+- [x] Full 14-section single-page website with sticky glass-morphism navigation
+- [x] Design refresh (Jan 20): Matched Excel design spec with warmer palette, Space Grotesk/Inter fonts, rounded cards, section-specific backgrounds
+- [x] Hero section with animated counters (charcoal #1C1C1E bg)
+- [x] About section (cream #FAF8F5 bg, red pill section labels)
+- [x] Compliance section (warm-bg #F5F0EB, cert badge grid)
+- [x] Capabilities section (charcoal dark, copper accent lines, numbered cards)
+- [x] Interactive Fabric Scale (cream bg, complexity dots, L1-L7 for knit/woven)
+- [x] Hero Products carousel (warm-bg, 2x2 category grid, 38%/62% split cards, specs grid, complexity meter)
+- [x] Government Portfolio (navy #1A2744 bg, inline Swiss cross, agency cards with red left border)
+- [x] Brand Portfolio (cream, centered layout)
+- [x] Infrastructure/Manufacturing (warm-bg, hero building image with stat badges)
+- [x] Sustainability (green-tinted #F0F7F2 bg, green accent #2D8B4E, sustainability tags)
+- [x] Next Chapter / Expansion (charcoal, decorative "2026", copper stat borders)
+- [x] People First (cream, blockquote, pillar cards with images)
+- [x] Contact section (charcoal, 3 CTA cards with working forms)
 - [x] Admin panel at /admin (product CRUD, contact submissions viewer)
-- [x] Backend API: Products CRUD, Contact CRUD, Image upload, Categories
 - [x] 5 seeded hero products with full specs
 
 ## Testing Status
