@@ -2,18 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-  --swiss-red: #C41E3A;
-  --swiss-red-dark: #a01830;
-  --obsidian: #09090b;
-  --carbon: #18181b;
-  --paper: #f4f4f5;
-  --snow: #ffffff;
-  --off-white: #fafafa;
-  --charcoal: #18181b;
-  --muted: #71717a;
+  /* Color Palette - Qualiance Design System */
+  --charcoal: #1C1C1E;
+  --dark-warm: #2A2A2E;
+  --navy: #1A2744;
+  --warm-bg: #F5F0EB;
+  --cream: #FAF8F5;
+  --sand: #E8E0D5;
+  --swiss-red: #C8102E;
+  --deep-red: #9B1B30;
+  --white: #FFFFFF;
+  --off-white: #F0EFEB;
+  --text-dark: #1C1C1E;
+  --text-body: #3A3A3C;
+  --text-muted: #6B6B6F;
+  --warm-accent: #B87333;
+  --border-light: #D4CFC7;
+  --sustainability-green: #2D8B4E;
+  --sustainability-bg: #F0F7F2;
+  --sustainability-tag-bg: #E8F5EE;
+
+  /* Fonts */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
 * {
@@ -27,169 +42,258 @@ html {
 }
 
 body {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  background: var(--obsidian);
-  color: var(--off-white);
+  background: var(--cream);
+  color: var(--text-dark);
 }
 
-.font-heading {
-  font-family: 'Cormorant Garamond', serif;
-}
-
-.font-mono {
-  font-family: 'JetBrains Mono', monospace;
+/* Typography Classes */
+.font-display {
+  font-family: var(--font-display);
 }
 
 .font-body {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
 }
 
-/* Noise texture overlay */
-.noise-overlay::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 1;
+.font-mono {
+  font-family: var(--font-mono);
 }
 
-/* Swiss cross */
+/* Section Label - Red pill style on light bg */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--swiss-red);
+  background: rgba(200, 16, 46, 0.08);
+  border-radius: 4px;
+  border-left: 3px solid var(--swiss-red);
+  padding: 8px 16px;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+/* Section Label - Light variant on dark bg */
+.section-label-light {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  border-left: 3px solid var(--warm-accent);
+  padding: 8px 16px;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+/* Accent Lines */
+.accent-line {
+  width: 50px;
+  height: 3px;
+  background: var(--swiss-red);
+  margin-bottom: 2rem;
+}
+
+.accent-line-light {
+  width: 50px;
+  height: 3px;
+  background: var(--warm-accent);
+  margin-bottom: 2rem;
+}
+
+/* Container */
+.container-main {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+@media (max-width: 900px) {
+  .container-main {
+    padding: 0 24px;
+  }
+}
+
+/* Swiss cross for Government section */
 .swiss-cross-bg {
   position: relative;
+  overflow: hidden;
 }
 .swiss-cross-bg::after {
   content: '+';
   position: absolute;
-  right: 5%;
+  right: -5%;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 40vw;
+  font-size: 380px;
   font-weight: 200;
-  color: rgba(196, 30, 58, 0.04);
+  color: rgba(200, 16, 46, 0.06);
   line-height: 1;
   pointer-events: none;
   font-family: 'Helvetica Neue', Arial, sans-serif;
 }
 
-/* Complexity meter */
-.complexity-bar {
-  height: 6px;
-  border-radius: 3px;
-  background: rgba(255,255,255,0.1);
-  overflow: hidden;
+/* Card styles */
+.card-light {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-.complexity-fill {
-  height: 100%;
-  border-radius: 3px;
-  background: var(--swiss-red);
-  transition: width 0.8s ease-out;
+.card-light:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.card-dark {
+  background: var(--dark-warm);
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.card-dark:hover {
+  background: #353539;
+  transform: translateY(-2px);
+}
+
+/* Image hover zoom */
+.img-zoom {
+  overflow: hidden;
+  border-radius: 10px;
+}
+.img-zoom img {
+  transition: transform 0.5s ease;
+}
+.img-zoom:hover img {
+  transform: scale(1.03);
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--obsidian); }
-::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #555; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--sand); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
-/* Section transitions */
-.section-dark {
-  background: var(--obsidian);
-  color: var(--off-white);
-}
-.section-light {
-  background: var(--paper);
-  color: var(--charcoal);
-}
-
-/* Grid lines */
-.grid-lines {
-  background-image: 
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
+/* Section number watermark */
+.section-number {
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 300;
+  line-height: 1;
+  color: rgba(200, 16, 46, 0.04);
+  position: absolute;
+  right: 60px;
+  bottom: 40px;
+  pointer-events: none;
 }
 
-/* Fabric scale interactive */
-.fabric-level {
-  cursor: pointer;
+/* Carousel dot styles */
+.carousel-dot {
+  height: 8px;
+  border-radius: 8px;
   transition: all 0.3s ease;
 }
-.fabric-level:hover, .fabric-level.active {
-  transform: scale(1.05);
+.carousel-dot.active {
+  width: 24px;
+  background: var(--swiss-red);
+}
+.carousel-dot.inactive {
+  width: 8px;
+  background: var(--sand);
 }
 
-/* Product card */
-.product-slide {
-  min-width: 100%;
+/* CTA card hover */
+.cta-card {
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+.cta-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--swiss-red);
+  transform: translateY(-2px);
 }
 
-/* Admin panel */
-.admin-table th {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
+/* Tag styles */
+.tech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 3px;
+  transition: all 0.3s ease;
 }
 
 /* Animations */
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(40px); }
+  from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-60px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes pulse-red {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(196, 30, 58, 0.4); }
-  50% { box-shadow: 0 0 0 12px rgba(196, 30, 58, 0); }
-}
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.7s ease forwards;
-}
-
-.animate-slide-in-left {
-  animation: slideInLeft 0.7s ease forwards;
-}
-
-/* Tag styling */
-.tech-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
+/* Supplier tags */
+.supplier-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 6px 14px;
-  border: 1px solid rgba(255,255,255,0.15);
-  transition: all 0.3s ease;
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 3px;
+  padding: 10px 18px;
+  color: var(--text-dark);
 }
-.tech-tag:hover {
-  border-color: var(--swiss-red);
+
+/* Cert badge */
+.cert-badge {
+  width: 54px;
+  height: 54px;
+  border: 2px solid var(--swiss-red);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cert-badge span {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 700;
   color: var(--swiss-red);
 }
-.tech-tag.active {
-  background: var(--swiss-red);
-  border-color: var(--swiss-red);
-  color: white;
+
+/* Sustainability */
+.sustainability-tag {
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  text-transform: uppercase;
+  background: var(--sustainability-tag-bg);
+  color: var(--sustainability-green);
+  border: 1px solid rgba(45, 139, 78, 0.2);
+  border-radius: 20px;
+  padding: 4px 12px;
 }
 
-/* Section number */
-.section-number {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 8rem;
-  font-weight: 300;
-  line-height: 1;
-  color: rgba(196, 30, 58, 0.08);
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
+/* Machinery spec tag */
+.machinery-tag {
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  background: rgba(184, 115, 51, 0.2);
+  color: var(--warm-accent);
+  border-radius: 3px;
+  padding: 4px 10px;
 }
 
-.section-light .section-number {
-  color: rgba(196, 30, 58, 0.06);
+/* Print styles */
+@media print {
+  @page { size: A4; margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .section-label, .section-label-light { page-break-after: avoid; }
 }
