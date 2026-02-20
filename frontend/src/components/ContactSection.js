@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FadeInUp, SlideInLeft, SectionLabel, StaggerContainer, StaggerItem } from './AnimationWrappers';
+import { FadeInUp, SectionLabelLight, AccentLineLight, StaggerContainer, StaggerItem } from './AnimationWrappers';
 import { FileText, Package, DollarSign, Send, CheckCircle, Loader2 } from 'lucide-react';
 import axios from 'axios';
 
@@ -30,52 +30,33 @@ const ContactForm = ({ formType }) => {
     }
   };
 
+  const inputStyle = {
+    width: '100%',
+    background: 'rgba(255,255,255,0.06)',
+    border: '1px solid rgba(255,255,255,0.1)',
+    color: '#FFFFFF',
+    fontFamily: 'var(--font-body)',
+    fontSize: '0.85rem',
+    padding: '10px 14px',
+    borderRadius: '6px',
+    outline: 'none',
+  };
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-3" data-testid={`contact-form-${formType.type}`}>
-      <input
-        type="text"
-        placeholder="Your Name"
-        required
-        value={formData.name}
-        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-        data-testid={`input-name-${formType.type}`}
-        className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 placeholder:text-white/25 focus:border-[#C41E3A]/50 focus:outline-none transition-colors"
-      />
-      <input
-        type="email"
-        placeholder="Email Address"
-        required
-        value={formData.email}
-        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-        data-testid={`input-email-${formType.type}`}
-        className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 placeholder:text-white/25 focus:border-[#C41E3A]/50 focus:outline-none transition-colors"
-      />
-      <input
-        type="text"
-        placeholder="Company Name"
-        value={formData.company}
-        onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-        data-testid={`input-company-${formType.type}`}
-        className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 placeholder:text-white/25 focus:border-[#C41E3A]/50 focus:outline-none transition-colors"
-      />
-      <textarea
-        placeholder="Tell us about your project..."
-        rows={3}
-        value={formData.message}
-        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-        data-testid={`input-message-${formType.type}`}
-        className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 placeholder:text-white/25 focus:border-[#C41E3A]/50 focus:outline-none transition-colors resize-none"
-      />
+    <form onSubmit={handleSubmit} className="space-y-2.5" data-testid={`contact-form-${formType.type}`}>
+      <input type="text" placeholder="Your Name" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} data-testid={`input-name-${formType.type}`} style={inputStyle} />
+      <input type="email" placeholder="Email Address" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} data-testid={`input-email-${formType.type}`} style={inputStyle} />
+      <input type="text" placeholder="Company Name" value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} data-testid={`input-company-${formType.type}`} style={inputStyle} />
+      <textarea placeholder="Tell us about your project..." rows={3} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} data-testid={`input-message-${formType.type}`} style={{ ...inputStyle, resize: 'none' }} />
       <button
-        type="submit"
-        disabled={status === 'loading'}
-        data-testid={`submit-${formType.type}`}
-        className="w-full bg-[#C41E3A] text-white text-xs font-mono uppercase tracking-wider py-3 hover:bg-[#a01830] transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+        type="submit" disabled={status === 'loading'} data-testid={`submit-${formType.type}`}
+        className="w-full flex items-center justify-center gap-2 font-mono text-white transition-colors"
+        style={{ background: '#C8102E', fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase', padding: '12px', borderRadius: '6px', border: 'none', cursor: 'pointer', opacity: status === 'loading' ? 0.6 : 1 }}
       >
-        {status === 'loading' && <Loader2 size={14} className="animate-spin" />}
-        {status === 'success' && <CheckCircle size={14} />}
+        {status === 'loading' && <Loader2 size={13} className="animate-spin" />}
+        {status === 'success' && <CheckCircle size={13} />}
         {status === 'success' ? 'Submitted!' : formType.cta}
-        {status === 'idle' && <Send size={12} />}
+        {status === 'idle' && <Send size={11} />}
       </button>
     </form>
   );
@@ -83,30 +64,34 @@ const ContactForm = ({ formType }) => {
 
 const ContactSection = () => {
   return (
-    <section id="contact" data-testid="contact-section" className="section-dark noise-overlay relative py-24 md:py-32 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-4 md:px-8 relative z-10">
-        <SlideInLeft>
-          <SectionLabel number="12" title="Let's Work Together" />
-        </SlideInLeft>
-
+    <section id="contact" data-testid="contact-section" className="relative overflow-hidden" style={{ background: '#1C1C1E', padding: '70px 0 60px' }}>
+      <div className="container-main relative z-10">
+        <SectionLabelLight number="12" title="Let's Work Together" />
         <FadeInUp>
-          <h2 className="font-heading text-4xl md:text-6xl font-semibold leading-tight mb-4">
-            Your Next Step
-            <br />
-            Starts <span className="text-[#C41E3A] italic">Here.</span>
+          <AccentLineLight />
+          <h2 className="font-display text-white mb-3 text-center" style={{ fontSize: '3.2rem', fontWeight: 700 }}>
+            Your <span style={{ color: '#C8102E' }}>Specification</span> is Our Starting Point.
           </h2>
-          <p className="text-white/50 text-base max-w-xl mb-16">
+          <p className="font-body text-center mx-auto mb-14" style={{ fontSize: '1.1rem', fontWeight: 300, color: 'rgba(255,255,255,0.55)', maxWidth: '600px' }}>
             Whether you're ready to submit a tech pack, request a sample, or explore pricing — we're ready to talk.
           </p>
         </FadeInUp>
 
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {FORM_TYPES.map((ft, i) => (
             <StaggerItem key={i}>
-              <div className="bg-white/5 backdrop-blur-sm border border-white/10 p-8 h-full flex flex-col">
-                <ft.icon size={24} strokeWidth={1.5} className="text-[#C41E3A] mb-6" />
-                <h3 className="font-heading text-xl font-semibold text-white mb-2">{ft.title}</h3>
-                <p className="text-white/40 text-xs mb-6">{ft.desc}</p>
+              <div className="cta-card h-full flex flex-col" style={{
+                background: 'rgba(255,255,255,0.04)',
+                border: '1px solid rgba(255,255,255,0.1)',
+                borderRadius: '12px',
+                padding: '2rem',
+              }}>
+                {/* Icon */}
+                <div className="mb-5 flex items-center justify-center" style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'rgba(200,16,46,0.15)' }}>
+                  <ft.icon size={20} color="#C8102E" />
+                </div>
+                <h3 className="font-display text-white mb-2" style={{ fontSize: '1.1rem', fontWeight: 600 }}>{ft.title}</h3>
+                <p className="font-body mb-5" style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.5)' }}>{ft.desc}</p>
                 <div className="mt-auto">
                   <ContactForm formType={ft} />
                 </div>
@@ -115,40 +100,24 @@ const ContactSection = () => {
           ))}
         </StaggerContainer>
 
-        {/* Contact Info */}
+        {/* Footer bar */}
         <FadeInUp delay={0.3}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-20 pt-12 border-t border-white/10">
-            <div>
-              <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C41E3A] block mb-3">Corporate Office</span>
-              <p className="text-white/70 text-sm leading-relaxed">
-                Mumbai, Maharashtra, India
-                <br />
-                <span className="text-white/40">contact@qualiance.com</span>
-              </p>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 mt-16 pt-6" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+            <div className="flex items-center gap-6">
+              <div>
+                <span className="font-mono block" style={{ fontSize: '0.6rem', color: '#C8102E', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '4px' }}>Corporate Office</span>
+                <p className="font-body" style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.6)' }}>Mumbai, Maharashtra</p>
+              </div>
+              <div>
+                <span className="font-mono block" style={{ fontSize: '0.6rem', color: '#C8102E', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '4px' }}>Manufacturing</span>
+                <p className="font-body" style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.6)' }}>Tirupur, Tamil Nadu</p>
+              </div>
             </div>
-            <div>
-              <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#C41E3A] block mb-3">Manufacturing Facility</span>
-              <p className="text-white/70 text-sm leading-relaxed">
-                Tirupur, Tamil Nadu, India
-                <br />
-                <span className="text-white/40">factory@qualiance.com</span>
-              </p>
-            </div>
-          </div>
-        </FadeInUp>
-
-        {/* Product categories */}
-        <FadeInUp delay={0.4}>
-          <div className="flex flex-wrap gap-2 mt-12">
-            {['Military & Defense', 'Technical Outerwear', 'Workwear & PPE', 'Activewear', 'Sun-Protective', 'Hi-Visibility'].map((cat, i) => (
-              <span key={i} className="font-mono text-[9px] tracking-[0.1em] uppercase border border-white/10 px-3 py-1.5 text-white/40">
-                {cat}
-              </span>
-            ))}
+            <span className="font-display text-white" style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase' }}>QUALIANCE</span>
           </div>
         </FadeInUp>
       </div>
-      <div className="section-number">12</div>
+      <div className="section-number" style={{ color: 'rgba(255,255,255,0.03)' }}>12</div>
     </section>
   );
 };
