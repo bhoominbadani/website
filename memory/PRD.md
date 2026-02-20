@@ -4,11 +4,11 @@
 Build a better version of the Qualiance International website from a provided PDF screenshot. The company is a technical garment manufacturing company specializing in Swiss military-spec garments.
 
 ## Architecture
-- **Frontend**: React 19 + Tailwind CSS + Framer Motion + Lenis
+- **Frontend**: React 19 + Tailwind CSS + Framer Motion
 - **Backend**: FastAPI + Motor (MongoDB async driver)
 - **Database**: MongoDB
-- **Fonts**: Cormorant Garamond (headings), JetBrains Mono (technical), DM Sans (body)
-- **Color Palette**: Swiss Red (#C41E3A), Obsidian (#09090b), Paper White (#f4f4f5)
+- **Fonts**: Space Grotesk (headings), JetBrains Mono (technical/labels), Inter (body)
+- **Color Palette**: Swiss Red (#C8102E), Charcoal (#1C1C1E), Cream (#FAF8F5), Warm-bg (#F5F0EB), Navy (#1A2744), Copper (#B87333), Sand (#E8E0D5), Sustainability Green (#2D8B4E)
 
 ## User Personas
 - **Military/Government Procurement Officers**: Browse government portfolio, assess capabilities, request quotes
