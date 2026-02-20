@@ -1,67 +1,66 @@
 import React from 'react';
-import { FadeInUp, SlideInLeft, SectionLabel, ParallaxImage } from './AnimationWrappers';
+import { FadeInUp, SlideInLeft, SectionLabel, AccentLine, ParallaxImage } from './AnimationWrappers';
 
 const AboutSection = () => {
   return (
-    <section id="about" data-testid="about-section" className="section-light relative py-24 md:py-32 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-4 md:px-8">
+    <section id="about" data-testid="about-section" className="relative overflow-hidden" style={{ background: '#FAF8F5', padding: '50px 0' }}>
+      <div className="container-main">
         <SlideInLeft>
-          <SectionLabel number="01" title="About" light />
+          <SectionLabel number="01" title="About" />
         </SlideInLeft>
+        <FadeInUp>
+          <AccentLine />
+        </FadeInUp>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] items-start" style={{ gap: '50px' }}>
           {/* Text */}
           <div>
             <FadeInUp>
-              <h2 className="font-heading text-4xl md:text-6xl font-semibold text-[#18181b] leading-tight mb-8">
+              <h2 className="font-display mb-8" style={{
+                fontSize: '2.4rem', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.02em', color: '#1C1C1E'
+              }}>
                 Not a factory.
                 <br />
-                A manufacturing <span className="text-[#C41E3A] italic">laboratory.</span>
+                A manufacturing <span style={{ color: '#C8102E' }}>laboratory.</span>
               </h2>
             </FadeInUp>
-            <FadeInUp delay={0.15}>
-              <p className="text-[#18181b]/70 text-base leading-relaxed mb-6">
+            <FadeInUp delay={0.1}>
+              <p className="font-body mb-5" style={{ fontSize: '0.95rem', color: '#3A3A3C', lineHeight: 1.75 }}>
                 Founded in 1994, Qualiance International operates at the intersection of textile science and industrial engineering. We don't see garments as products — we see them as engineering challenges that demand precision, repeatability, and zero-defect execution.
               </p>
             </FadeInUp>
-            <FadeInUp delay={0.25}>
-              <p className="text-[#18181b]/70 text-base leading-relaxed mb-10">
+            <FadeInUp delay={0.2}>
+              <p className="font-body mb-10" style={{ fontSize: '0.95rem', color: '#3A3A3C', lineHeight: 1.75 }}>
                 With our corporate headquarters in Mumbai and our purpose-built manufacturing facility in Tirupur, Tamil Nadu, we have spent three decades perfecting the art of technical garment construction — from Swiss military combat systems to performance outerwear for global brands.
               </p>
             </FadeInUp>
 
-            {/* Key facts */}
-            <FadeInUp delay={0.35}>
-              <div className="grid grid-cols-2 gap-6">
-                <div className="border-l-2 border-[#C41E3A] pl-4">
-                  <span className="font-heading text-3xl font-semibold text-[#18181b]">1994</span>
-                  <p className="font-mono text-[10px] tracking-[0.15em] uppercase text-[#18181b]/40 mt-1">Established</p>
-                </div>
-                <div className="border-l-2 border-[#C41E3A] pl-4">
-                  <span className="font-heading text-3xl font-semibold text-[#18181b]">20+</span>
-                  <p className="font-mono text-[10px] tracking-[0.15em] uppercase text-[#18181b]/40 mt-1">Years Supplying Swiss Govt</p>
-                </div>
+            {/* Stat row - 2x2 grid */}
+            <FadeInUp delay={0.3}>
+              <div className="grid grid-cols-2 gap-5">
+                {[
+                  { num: '1994', label: 'Established' },
+                  { num: '20+', label: 'Years Supplying Swiss Govt' },
+                ].map((s, i) => (
+                  <div key={i} style={{ borderTop: '3px solid #C8102E', paddingTop: '12px' }}>
+                    <span className="font-display block" style={{ fontSize: '1.8rem', fontWeight: 700, color: '#1C1C1E' }}>{s.num}</span>
+                    <span className="font-mono" style={{ fontSize: '0.67rem', color: '#6B6B6F', textTransform: 'uppercase', letterSpacing: '0.12em' }}>{s.label}</span>
+                  </div>
+                ))}
               </div>
             </FadeInUp>
           </div>
 
           {/* Image */}
-          <FadeInUp delay={0.2}>
-            <div className="relative">
-              <ParallaxImage
-                src="https://images.unsplash.com/photo-1565514020176-db79237c636f?auto=format&fit=crop&w=1200&q=80"
-                alt="Manufacturing facility"
-                className="aspect-[4/5] rounded-sm"
-              />
-              <div className="absolute -bottom-6 -left-6 bg-[#C41E3A] text-white p-6">
-                <span className="font-mono text-[10px] tracking-[0.2em] uppercase block mb-1">Location</span>
-                <span className="font-heading text-lg">Tirupur, Tamil Nadu</span>
-              </div>
-            </div>
+          <FadeInUp delay={0.15}>
+            <ParallaxImage
+              src="https://images.unsplash.com/photo-1565514020176-db79237c636f?auto=format&fit=crop&w=1200&q=80"
+              alt="Manufacturing facility"
+              className="aspect-[4/5]"
+            />
           </FadeInUp>
         </div>
       </div>
-
       <div className="section-number">01</div>
     </section>
   );
